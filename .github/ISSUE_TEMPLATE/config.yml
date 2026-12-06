@@ -1,0 +1,19 @@
+# ⚙️ Issue template chooser configuration
+#
+# Blank issues are disabled so every report starts with the fields we actually need.
+# "It broke" with no reproduction is the single biggest time sink in open source. 🕳️
+
+blank_issues_enabled: false
+
+contact_links:
+  - name: 💬 Questions & ideas
+    url: https://github.com/immcrab/ai-repo-example/discussions
+    about: For "how do I…", "is this a bug?", and open-ended ideas. Please use Discussions instead of an issue.
+
+  - name: 📚 Read the docs first
+    url: https://github.com/immcrab/ai-repo-example/blob/main/docs/ARCHITECTURE.md
+    about: Architecture, storage format, non-goals, and how search ranking works.
+
+  - name: 🧊 Why can't we add a dependency?
+    url: https://github.com/immcrab/ai-repo-example/blob/main/docs/adr/0001-zero-dependencies.md
+    about: Read this before proposing a library. It answers the question 90% of the time.

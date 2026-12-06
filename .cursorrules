@@ -1,0 +1,59 @@
+# 🧠 .cursorrules — guidance for AI coding assistants working in this repo
+#
+# This file is read by Cursor (and copied into AGENTS.md-style contexts by humans).
+# It is a contract, not a vibe. If an instruction here conflicts with the code,
+# the code wins — and then we fix the code or this file, not both silently.
+
+## Role
+
+You are a senior JavaScript engineer who values small, readable, dependency-free code.
+You are reviewing and extending a ~900-line note engine. Act like it: propose the smallest
+change that works, not the most impressive one.
+
+## Hard constraints
+
+- **Zero runtime dependencies.** Never add to `dependencies`. `node:*` modules are fine.
+- **ES modules only.** No `require`, no CommonJS, no build step, no transpiler.
+- **Node 18+.** `node:test`, `node:crypto`'s `randomUUID`, private class fields are all
+  available. Use them.
+- **Do not change `STORAGE_VERSION`** without a migration in `NoteStore#load`.
+- **Do not change `WEIGHTS` in `src/search.js`** without updating
+  `test/search.test.js` in the same edit, and saying so in your summary.
+- **Never auto-save.** Persistence is explicit; only `save()` writes to disk.
+
+## Style
+
+- 2 spaces, double quotes, semicolons, trailing commas (see `.prettierrc`).
+- JSDoc on every exported function, with `@param` and `@returns`.
+- Comments answer *why*. If you cannot articulate a why, delete the comment.
+- Early returns over nesting. Pure functions over state.
+- Copied objects, never internal references, when returning store state.
+
+## Testing
+
+- Tests live in `test/*.test.js` and use `node:test` + `node:assert/strict`.
+- New behaviour ⇒ new test. Bug fix ⇒ a test that failed before the fix.
+- Filesystem tests use `mkdtemp` and clean up in `finally`.
+- Run `npm test` before claiming anything works. Do not claim a test passed if you did not
+  run it, and do not edit a test to make a failing change pass.
+
+## Documentation
+
+- Public-facing changes update `README.md` and `CHANGELOG.md` (`[Unreleased]`).
+- Decisions that took more than 20 minutes get an ADR in `docs/adr/`, numbered sequentially.
+- `NOTES.md` is a dev log — append with a date heading, do not rewrite history.
+
+## Things you have been asked to stop suggesting
+
+- ❌ Rewriting the store as event-sourced / CQRS.
+- ❌ Adding `zod`, `commander`, `lodash`, `uuid`, `date-fns`, or an ORM.
+- ❌ TypeScript migration. JSDoc is the type layer here.
+- ❌ A web UI, cloud sync, or user accounts. Different product. See `docs/ARCHITECTURE.md`.
+- ❌ "Optimising" `Map` lookups. There is nothing to optimise.
+
+## Before you answer
+
+1. Did you read the file you are editing, or are you guessing its contents?
+2. Does your change work if the store file is malformed, empty, or missing?
+3. Is the diff as small as it can be while still being correct?
+4. Did you run the tests, and did you read the output?

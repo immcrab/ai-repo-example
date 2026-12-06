@@ -1,0 +1,30 @@
+# 🤖 Dependabot — weekly, grouped, and deliberately narrow.
+#
+# Note the absence of an "npm" ecosystem block: this project has zero runtime
+# dependencies (see docs/adr/0001-zero-dependencies.md), so a JS dependency bot
+# would have nothing to do. If dev dependencies are ever added, add the block back.
+#
+# GitHub Actions, on the other hand, does drift — pinned majors quietly go stale
+# and start emitting deprecation warnings. That is worth automating. ⚙️
+
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(ci)"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

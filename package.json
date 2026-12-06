@@ -1,0 +1,37 @@
+{
+  "name": "notebrain",
+  "version": "0.1.0",
+  "description": "🧠 A blazingly fast, zero-dependency note engine with lightweight relevance search.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "notebrain": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/cli.js",
+    "demo": "node src/cli.js demo",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "keywords": [
+    "notes",
+    "cli",
+    "zero-dependency",
+    "search",
+    "knowledge-base",
+    "second-brain"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "notebrain contributors",
+  "license": "MIT"
+}

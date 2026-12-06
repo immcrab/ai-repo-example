@@ -1,0 +1,31 @@
+# 🗂️ Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# 🧪 Test output & coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# 🧠 Local note storage (never commit your brain)
+.notebrain/
+*.notes.json
+
+# 🔐 Secrets & environment
+.env
+.env.*
+!.env.example
+
+# 🛠️ Tooling & editor cruft
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# 📦 Build artifacts
+dist/
+build/
